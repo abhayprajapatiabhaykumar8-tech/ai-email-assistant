@@ -1,0 +1,16 @@
+{
+  "name": "ai-email-assistant",
+  "version": "1.0.0",
+  "description": "AI Email Generator & Classifier using Node.js, Express and OpenAI API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "openai": "^4.52.0"
+  }
+}

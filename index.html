@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Email Generator & Classifier</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>✉️ AI Email Assistant</h1>
+    <p>Generate professional emails and classify incoming ones</p>
+    <span id="modeBadge" class="badge"></span>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="generate">Generate Email</button>
+    <button class="tab" data-tab="classify">Classify Email</button>
+  </nav>
+
+  <main>
+    <!-- GENERATE -->
+    <section id="generate" class="panel active">
+      <div class="grid">
+        <label>Email type
+          <select id="type">
+            <option>Leave Request</option>
+            <option>Complaint</option>
+            <option>Job Application</option>
+            <option>Follow-up</option>
+            <option>Meeting Request</option>
+            <option>Thank You</option>
+            <option>Apology</option>
+            <option>Resignation</option>
+          </select>
+        </label>
+        <label>Tone
+          <select id="tone">
+            <option>Professional</option>
+            <option>Friendly</option>
+            <option>Formal</option>
+            <option>Polite but firm</option>
+            <option>Short and direct</option>
+          </select>
+        </label>
+        <label>Your name <input id="senderName" placeholder="e.g. Rahul Sharma" /></label>
+        <label>Recipient name <input id="recipientName" placeholder="e.g. Mr. Verma" /></label>
+      </div>
+      <label>Details
+        <textarea id="details" rows="5" placeholder="e.g. I need leave from 5 to 7 December because of a family function."></textarea>
+      </label>
+      <button id="genBtn" class="primary">Generate Email</button>
+
+      <div id="genResult" class="result hidden">
+        <h3>Subject</h3>
+        <div id="genSubject" class="box"></div>
+        <h3>Body</h3>
+        <pre id="genBody" class="box"></pre>
+        <div class="row">
+          <button id="copyBtn">📋 Copy</button>
+          <button id="toClassifyBtn">🔍 Classify this email</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLASSIFY -->
+    <section id="classify" class="panel">
+      <label>Paste incoming email
+        <textarea id="emailInput" rows="9" placeholder="Paste the full email here..."></textarea>
+      </label>
+      <div class="row">
+        <button id="classBtn" class="primary">Classify Email</button>
+        <button id="sampleBtn">Load sample</button>
+      </div>
+
+      <div id="classResult" class="result hidden">
+        <div class="chips">
+          <span id="catChip" class="chip"></span>
+          <span id="priChip" class="chip"></span>
+          <span id="riskChip" class="chip"></span>
+          <span id="confChip" class="chip"></span>
+        </div>
+        <h3>Summary</h3><div id="classSummary" class="box"></div>
+        <h3>Suggested action</h3><div id="classAction" class="box"></div>
+        <h3>Reason</h3><div id="classReason" class="box"></div>
+      </div>
+    </section>
+
+    <div id="error" class="error hidden"></div>
+    <div id="loader" class="loader hidden">Thinking…</div>
+  </main>
+
+  <footer>Built with Node.js, Express &amp; OpenAI API</footer>
+  <script src="script.js"></script>
+</body>
+</html>
